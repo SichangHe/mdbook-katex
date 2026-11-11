@@ -14,6 +14,7 @@ fn test_support_html() {
     assert!(preprocessor.supports_renderer("other_renderer").unwrap())
 }
 
+mod cfg;
 mod escape;
 
 #[cfg(feature = "pre-render")]
