@@ -20,7 +20,7 @@ pub const KATEX_HEADER: &str = r#"<link rel="stylesheet" href="https://cdn.jsdel
 /// Extra options for the KaTeX preprocessor.
 #[derive(Clone, Debug)]
 pub struct ExtraOpts {
-    /// Path to macro file.
+    /// Include math source in rendered HTML.
     pub include_src: bool,
     /// Delimiter for math display block.
     pub block_delimiter: Delimiter,
@@ -28,7 +28,7 @@ pub struct ExtraOpts {
     pub inline_delimiter: Delimiter,
 }
 
-/// KaTeX `mdbook::preprocess::Proprecessor` for mdBook.
+/// KaTeX `mdbook_preprocessor::Preprocessor` for mdBook.
 pub struct KatexProcessor;
 
 // preprocessor to inject rendered katex blocks and stylesheet
