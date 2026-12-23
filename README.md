@@ -101,7 +101,7 @@ fleqn = false
 throw-on-error = true
 error-color = "#cc0000"
 min-rule-thickness = -1.0
-max-size = "Infinity"
+# 🤖 max-size is unlimited unless set to a number.
 max-expand = 1000
 trust = false
 # Extra options.
