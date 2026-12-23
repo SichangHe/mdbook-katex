@@ -1,10 +1,14 @@
 # Resource usage
 (authored by agents unless marked 🧑)
 
-Static review on 2026-12-20 at `5c06be4611c505628b955b659430d020740763a5`. Peak RAM and scratch use are unknown. Rust compilation writes dependencies, intermediate objects and linked binaries under the Cargo target directory.
+Static check on 2026-12-23 at `4faf97b`, without a local build. Peak RAM and scratch use are not measured.
 
-The preprocessor reads the book as JSON, optionally reads a macro file and writes JSON to stdout. Both chapter passes use Rayon. Rendering many equations can occupy all workers. The book, rendered HTML and per-worker state coexist in memory. The tests exercise escaping, scanning and rendering.
-
-The lockfile pins Rayon 1.11.0, katex-rs 0.3.0 and the mdBook core and preprocessor fork at 077b24fc. Reviewed the registry manifests and scanned build and macro entry points. The fork has no build script in either package. KaTeX generates four Rust tables in OUT_DIR from bundled data. Compiler probes create and remove private output directories. Serde, thiserror and rustversion generate small source files. No disk stress loop was apparent. The scan does not cover every macro expansion.
-
-CI runs cargo test and cargo clippy. For a local check use `RAYON_NUM_THREADS=1 cargo test --locked -j1 --lib -- --test-threads=1`. Recheck changed dependencies before testing a new lockfile.
+- run: reads the book as JSON and an optional macro file, writes JSON to stdout
+  - chapters and their equations render in parallel on Rayon, one thread per logical CPU unless `RAYON_NUM_THREADS` is set
+  - holds the input book, rendered HTML and per-job settings and macros in memory, so RAM grows with book size
+- build: writes under the Cargo target directory
+  - downloads the pinned mdBook fork from Git; neither of its crates used here has a build script
+  - `katex-rs` generates Rust tables in `OUT_DIR` from bundled data
+  - release builds use LTO
+  - dependency build scripts and macros were only partly reviewed; no disk stress loop was seen; review changed dependencies before building a new lockfile
+- local check: `RAYON_NUM_THREADS=1 cargo test --locked -j1 --lib -- --test-threads=1`; CI runs tests and Clippy
