@@ -29,7 +29,7 @@ Pre-rendering uses [katex-rs](https://github.com/katex-rs/katex-rs), a Rust impl
 cargo install --git https://github.com/SichangHe/mdbook-katex --branch main --locked mdbook-katex
 ```
 
-Prebuilt binaries are in [Releases](https://github.com/lzanini/mdbook-katex/releases).
+Prebuilt binaries in [upstream Releases](https://github.com/lzanini/mdbook-katex/releases) are built from upstream, not from this fork.
 
 ### Basic setup
 
@@ -63,7 +63,7 @@ Pre-rendering uses [katex-rs](https://github.com/katex-rs/katex-rs), a Rust impl
 
 ### KaTeX options
 
-Most [KaTeX options](https://katex.org/docs/options.html) are supported via the `katex` crate.
+Most [KaTeX options](https://katex.org/docs/options.html) are supported via the `katex-rs` crate.
 Specify these options under `[preprocessor.katex]` in your `book.toml`:
 
 | Argument                                                                                            | Type                                       |
