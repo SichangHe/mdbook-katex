@@ -78,6 +78,8 @@ Specify these options under `[preprocessor.katex]` in your `book.toml`:
 | [`max-expand`](https://katex.org/docs/options.html#:~:text=maxexpand)                               | `number`                                   |
 | [`trust`](https://katex.org/docs/options.html#:~:text=LaTeX-,trust,-boolean)                        | `boolean`                                  |
 
+🤖 An unknown option is ignored, and an invalid value resets all options to their defaults, each with a warning.
+
 There are also extra options to configure the behaviour of the preprocessor:
 
 | Option             | Description                                                                                               |

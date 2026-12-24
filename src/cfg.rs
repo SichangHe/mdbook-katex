@@ -76,16 +76,41 @@ impl KatexConfig {
     }
 }
 
+/// Keys mdBook itself reads from a preprocessor's table.
+const MDBOOK_KEYS: [&str; 5] = ["after", "before", "command", "optional", "renderers"];
+
+/// Keys of `raw` which are neither KaTeX options nor mdBook's own.
+pub(crate) fn unknown_keys(raw: &toml::Value) -> Vec<&str> {
+    // An unset `macros` would be missing among the known options.
+    let all_set = KatexConfig {
+        macros: Some(String::new()),
+        ..KatexConfig::default()
+    };
+    let known = toml::Value::try_from(all_set).expect("the default options are valid TOML");
+    raw.as_table()
+        .into_iter()
+        .flat_map(|table| table.keys())
+        .map(String::as_str)
+        .filter(|key| known.get(key).is_none() && !MDBOOK_KEYS.contains(key))
+        .collect()
+}
+
 /// Extract configuration for katex preprocessor from `book_cfg`.
+/// Warns about unknown options, and about an invalid value, which resets all options to their defaults.
 pub fn get_config(
     book_cfg: &mdbook_preprocessor::config::Config,
 ) -> Result<KatexConfig, toml::de::Error> {
-    let cfg = match book_cfg
+    let Some(raw) = book_cfg
         .get::<toml::Value>("preprocessor.katex")
         .unwrap_or_default()
-    {
-        Some(raw) => raw.clone().try_into(),
-        None => Ok(KatexConfig::default()),
+    else {
+        return Ok(KatexConfig::default());
     };
-    cfg.or_else(|_| Ok(KatexConfig::default()))
+    for key in unknown_keys(&raw) {
+        warn!("Ignoring the unknown option `{key}` in `[preprocessor.katex]`.");
+    }
+    Ok(raw.try_into().unwrap_or_else(|why| {
+        warn!("Invalid `[preprocessor.katex]`, using the defaults for all its options: {why}");
+        KatexConfig::default()
+    }))
 }
