@@ -6,7 +6,8 @@ fn katex_table(options: &str) -> toml::Value {
 
 #[test]
 fn every_documented_option_is_known() {
-    let readme = include_str!("../../README.md");
+    // Git may check the README out with Windows line endings.
+    let readme = include_str!("../../README.md").replace('\r', "");
     let (_, sample) = readme
         .split_once("the default configuration:\n\n```toml\n")
         .unwrap();
