@@ -65,15 +65,26 @@ where
     let mut map = HashMap::new();
     if let Some(path) = get_macro_path(root, macros_path) {
         let macro_str = load_as_string(&path);
-        for couple in macro_str.split('\n') {
-            // only consider lines starting with a backslash
-            if let Some('\\') = couple.chars().next() {
-                let couple: Vec<&str> = couple.splitn(2, ':').collect();
-                map.insert(String::from(couple[0]), String::from(couple[1]));
-            }
-        }
+        parse_macros(&macro_str, &mut map);
     }
     map
+}
+
+fn parse_macros(macro_str: &str, map: &mut HashMap<String, String>) {
+    for line in macro_str.lines().filter(|line| line.starts_with('\\')) {
+        if let Some((name, body)) = line.split_once(':') {
+            map.insert(name.into(), body.into());
+        } else {
+            warn!("Skipping macro without a colon");
+        }
+    }
+}
+
+#[test]
+fn malformed_macro_does_not_discard_valid_windows_lines() {
+    let mut map = HashMap::new();
+    parse_macros("\\bad\r\n\\ok:a:b\r\n", &mut map);
+    assert_eq!(map, HashMap::from([("\\ok".into(), "a:b".into())]));
 }
 
 /// Absolute path of the macro file.
