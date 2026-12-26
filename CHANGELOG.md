@@ -6,6 +6,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0](https://github.com/SichangHe/mdbook-katex/compare/v0.10.0...v0.11.0) - 2026-12-26
+
+### Added
+
+- [**breaking**] render with katex-rs instead of a JavaScript engine
+- process mdBook chapters in parallel
+
+### Fixed
+
+- stop the build when the macros file is unreadable
+- keep invalid delimiter fallback usable without pre-render (mdlp_review.md)
+- skip malformed macros and strip CRLF endings (mdlp_playtest.md)
+- warn on unreadable KaTeX macro files (mdlp_playtest.md)
+- use documented defaults for invalid output (mdlp_playtest.md)
+- reject empty math delimiters before scanning (mdlp_playtest.md)
+- warn about unknown options and an invalid [preprocessor.katex] (repo_care.md)
+- integrate maintained KaTeX fork into main
+- preserve math markup through Markdown parsing
+- make fork source installation portable
+- fix #1 math breaking table
+
+### Other
+
+- read the README sample with Windows line endings too (repo_care.md) [skip ci]
+- condense resource usage into one current check (repo_care.md) [skip ci]
+- render display math in test_display_rendering (repo_care.md)
+- correct the ExtraOpts and KatexProcessor doc comments (repo_care.md)
+- correct the README renderer crate and binary source (repo_care.md)
+- fix max-size in the README default configuration (repo_care.md)
+- record resource usage for plugin validation [skip ci]
+- repair lock and Windows GNU checks
+
 ## [0.10.0](https://github.com/lzanini/mdbook-katex/compare/v0.9.4...v0.10.0) - 2025-11-28
 
 ### Other
