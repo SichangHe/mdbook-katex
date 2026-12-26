@@ -48,6 +48,17 @@ fn an_invalid_value_resets_all_options() {
 }
 
 #[test]
+#[cfg(not(feature = "pre-render"))]
+fn empty_delimiter_in_escape_only_binary() -> Result<()> {
+    let input = br#"[{"root":".","renderer":"html","mdbook_version":"0.5.4",
+        "config":{"preprocessor":{"katex":{"pre-render":false,
+        "inline-delimiter":{"left":"","right":"}"}}}}},{"items":[]}]"#;
+    let (ctx, book) = mdbook_preprocessor::parse_input(&input[..])?;
+    KatexProcessor.run(&ctx, book)?;
+    Ok(())
+}
+
+#[test]
 fn empty_delimiters_reset_all_options() {
     for key in ["inline-delimiter", "block-delimiter"] {
         for (left, right) in [("", "]"), ("[", "")] {

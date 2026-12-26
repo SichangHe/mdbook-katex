@@ -123,7 +123,10 @@ pub fn get_config(
     for delim in [&cfg.inline_delimiter, &cfg.block_delimiter] {
         if delim.left.is_empty() || delim.right.is_empty() {
             warn!("Empty math delimiter, using the defaults for all KaTeX options.");
-            return Ok(KatexConfig::default());
+            return Ok(KatexConfig {
+                pre_render: cfg!(feature = "pre-render"),
+                ..KatexConfig::default()
+            });
         }
     }
     Ok(cfg)
