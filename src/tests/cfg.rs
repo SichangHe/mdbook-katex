@@ -29,6 +29,14 @@ fn misspelt_options_are_unknown() {
 }
 
 #[test]
+fn invalid_output_resets_all_options() {
+    let cfg = "[preprocessor.katex]\nno-css = true\noutput = 'other'"
+        .parse()
+        .unwrap();
+    assert!(!get_config(&cfg).unwrap().no_css);
+}
+
+#[test]
 fn an_invalid_value_resets_all_options() {
     let book = "[preprocessor.katex]\nfleqn = true\nleqno = ";
     let fleqn = |leqno: &str| {

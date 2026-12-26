@@ -113,6 +113,13 @@ pub fn get_config(
         warn!("Invalid `[preprocessor.katex]`, using the defaults for all its options: {why}");
         KatexConfig::default()
     });
+    if cfg.pre_render && !matches!(cfg.output.as_str(), "html" | "mathml" | "htmlAndMathml") {
+        warn!(
+            "Invalid KaTeX output `{}`, using the defaults for all KaTeX options.",
+            cfg.output
+        );
+        return Ok(KatexConfig::default());
+    }
     for delim in [&cfg.inline_delimiter, &cfg.block_delimiter] {
         if delim.left.is_empty() || delim.right.is_empty() {
             warn!("Empty math delimiter, using the defaults for all KaTeX options.");
