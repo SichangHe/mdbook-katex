@@ -5,8 +5,6 @@ use std::{borrow::Cow, collections::VecDeque, io::stderr};
 #[cfg(feature = "pre-render")]
 use std::{
     collections::HashMap,
-    fs::File,
-    io::Read,
     path::{Path, PathBuf},
 };
 

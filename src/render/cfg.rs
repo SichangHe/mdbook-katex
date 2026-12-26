@@ -86,18 +86,10 @@ where
         .map(|path| root.as_ref().join(PathBuf::from(path)))
 }
 
-/// Read file at `path`.
+/// Read file at `path`, warning and returning no macros if unavailable.
 pub fn load_as_string(path: &Path) -> String {
-    let display = path.display();
-
-    let mut file = match File::open(path) {
-        Err(why) => panic!("couldn't open {display}: {why}"),
-        Ok(file) => file,
-    };
-
-    let mut string = String::new();
-    if let Err(why) = file.read_to_string(&mut string) {
-        panic!("couldn't read {display}: {why}")
-    };
-    string
+    std::fs::read_to_string(path).unwrap_or_else(|why| {
+        warn!("Could not read KaTeX macros from {}: {why}", path.display());
+        String::new()
+    })
 }

@@ -1,5 +1,14 @@
 use super::*;
 
+#[test]
+fn missing_macro_file_does_not_panic() {
+    let cfg = KatexConfig {
+        macros: Some("missing-macros.txt".into()),
+        ..Default::default()
+    };
+    assert!(cfg.load_macros(".").is_empty());
+}
+
 fn test_render(raw_content: &str) -> (String, String) {
     let (stylesheet_header, mut rendered) = test_render_with_macro(&[raw_content], HashMap::new());
     (stylesheet_header, rendered.pop().unwrap())
