@@ -75,7 +75,7 @@ fn parse_macros(macro_str: &str, map: &mut HashMap<String, String>) {
         if let Some((name, body)) = line.split_once(':') {
             map.insert(name.into(), body.into());
         } else {
-            warn!("Skipping macro without a colon");
+            warn!("Skipping the KaTeX macro without a colon: `{line}`");
         }
     }
 }
@@ -97,10 +97,9 @@ where
         .map(|path| root.as_ref().join(PathBuf::from(path)))
 }
 
-/// Read file at `path`, warning and returning no macros if unavailable.
+/// Read file at `path`. Panics if it cannot, so that the build stops rather than
+/// publish formulas without their macros.
 pub fn load_as_string(path: &Path) -> String {
-    std::fs::read_to_string(path).unwrap_or_else(|why| {
-        warn!("Could not read KaTeX macros from {}: {why}", path.display());
-        String::new()
-    })
+    std::fs::read_to_string(path)
+        .unwrap_or_else(|why| panic!("couldn't read KaTeX macros from {}: {why}", path.display()))
 }
