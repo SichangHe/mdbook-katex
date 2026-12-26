@@ -109,8 +109,15 @@ pub fn get_config(
     for key in unknown_keys(&raw) {
         warn!("Ignoring the unknown option `{key}` in `[preprocessor.katex]`.");
     }
-    Ok(raw.try_into().unwrap_or_else(|why| {
+    let cfg: KatexConfig = raw.try_into().unwrap_or_else(|why| {
         warn!("Invalid `[preprocessor.katex]`, using the defaults for all its options: {why}");
         KatexConfig::default()
-    }))
+    });
+    for delim in [&cfg.inline_delimiter, &cfg.block_delimiter] {
+        if delim.left.is_empty() || delim.right.is_empty() {
+            warn!("Empty math delimiter, using the defaults for all KaTeX options.");
+            return Ok(KatexConfig::default());
+        }
+    }
+    Ok(cfg)
 }

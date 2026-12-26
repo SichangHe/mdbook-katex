@@ -38,3 +38,17 @@ fn an_invalid_value_resets_all_options() {
     assert!(fleqn("true"));
     assert!(!fleqn("\"yes\""));
 }
+
+#[test]
+fn empty_delimiters_reset_all_options() {
+    for key in ["inline-delimiter", "block-delimiter"] {
+        for (left, right) in [("", "]"), ("[", "")] {
+            let cfg = format!(
+                "[preprocessor.katex]\nno-css = true\n{key} = {{left='{left}', right='{right}'}}"
+            )
+            .parse()
+            .unwrap();
+            assert!(!get_config(&cfg).unwrap().no_css);
+        }
+    }
+}
